@@ -43,7 +43,12 @@
 \maketitle
 
 \begin{abstract}
-En el Ejercicio~1 se identifica el filtro IIR grabado en una Blue Pill (STM32F103C8), que debe reemplazar al Sallen-Key del módulo de \SIrange{4}{20}{\milli\ampere} del TP2: pasa bajos Butterworth de segundo orden, $f_c = \SI{10}{\hertz}$ y ganancia unitaria. A partir de la caracterización estática, la respuesta al escalón y la respuesta en frecuencia se obtienen $H(s)$ y $H(z)$, se las compara con el Sallen-Key y se muestra el efecto del aliasing. En el Ejercicio~2 se diseña, por transformación bilineal con predistorsión, el equivalente digital del pasa banda del TP2 ($f_0 = \SI{28}{\kilo\hertz}$, $BW = \SI{1,7}{\kilo\hertz}$, $K = 9$) a $f_s = \SI{200}{\kilo\hertz}$. Para cumplir la especificación hay que predistorsionar los bordes de banda, y los coeficientes necesitan al menos \ejMinBits{} bits.
+En este trabajo se identifica, a partir de mediciones, el filtro IIR grabado en una placa Blue Pill (STM32F103C8), que
+debe reemplazar a la etapa Sallen-Key del módulo de $\SI{4}{\milli\ampere}$ a $\SI{20}{\milli\ampere}$ del TP2, y se
+diseña el equivalente digital del pasa banda del TP2 para $f_s = \SI{200}{\kilo\hertz}$. El primero resultó un
+Butterworth de segundo orden de $\SI{10}{\hertz}$ discretizado por transformación bilineal, que cumple su
+especificación pero requiere un filtro antialias. En el segundo fue necesario predistorsionar los bordes de la banda
+de paso, y los coeficientes requieren al menos \ejMinBits{} bits.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -57,16 +62,19 @@ Filtro digital IIR, transformación bilineal, predistorsión, aliasing, cuantiza
 
 \begin{thebibliography}{99}
 \bibitem{oppenheim}
-A. V. Oppenheim y R. W. Schafer, \emph{Discrete-Time Signal Processing}, 3.ª ed. Upper Saddle River, NJ, EE.~UU.: Pearson, 2010, cap.~7.
+A. V. Oppenheim y R. W. Schafer, \emph{Discrete-Time Signal Processing}, 3.ª ed. Upper Saddle River, NJ, EE.~UU.:
+Pearson, 2010, cap.~7.
 
 \bibitem{ieee1057}
 \emph{IEEE Standard for Digitizing Waveform Recorders}, IEEE Std 1057-2017, 2018.
 
 \bibitem{tp2}
-P. Ernst, V. Rao e I. Gil, \emph{Trabajo Práctico N.º 2: Diseño de filtros activos}, Teoría de Circuitos II, UTN FRC, 2026.
+P. Ernst, V. Rao e I. Gil, \emph{Trabajo Práctico N.º 2: Diseño de filtros activos}, Teoría de Circuitos II, UTN FRC,
+2026.
 
 \bibitem{ds}
-STMicroelectronics, \emph{STM32F103x8, STM32F103xB: Medium-density performance line Arm-based 32-bit MCU}, hoja de datos DS5319.
+STMicroelectronics, \emph{STM32F103x8, STM32F103xB: Medium-density performance line Arm-based 32-bit MCU}, hoja de
+datos DS5319.
 \end{thebibliography}
 
 \end{document}

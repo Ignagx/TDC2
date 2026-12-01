@@ -1,3 +1,24 @@
 \section{Introducción}
+\label{sec:introduccion}
 
-En el Ejercicio~1, una Blue Pill~\cite{ds} muestrea a $f_s = \SI{1}{\kilo\hertz}$ la señal de un generador aplicada en PA0, la filtra con un IIR ya grabado y envía a la PC bloques de 2048 muestras de la entrada y la salida. Ese filtro debería reemplazar a la Etapa~2 (Sallen-Key) del módulo de \SIrange{4}{20}{\milli\ampere} del TP2~\cite{tp2}, y la tarea es verificar con mediciones si cumple la especificación y obtener su $H(s)$ y su $H(z)$. La corriente de lazo se representa con su equivalente a la entrada del ADC, \SI{0,6}{\volt} para \SI{4}{\milli\ampere} y \SI{3,0}{\volt} para \SI{20}{\milli\ampere} (\SI{0,15}{\volt\per\milli\ampere}). En el Ejercicio~2 se diseña, solo por simulación, el filtro digital equivalente al filtro del TP2 que no se implementó físicamente.
+\subsection{Objetivos}
+\label{sec:objetivos}
+
+\begin{itemize}
+  \item Determinar experimentalmente la función de transferencia $H(s)$ y $H(z)$ de un filtro IIR a partir de su
+    respuesta al escalón y de su respuesta en frecuencia.
+  \item Diseñar un filtro IIR a partir de una $H(s)$ analógica mediante la transformación bilineal con predistorsión.
+  \item Analizar un filtro digital con herramientas de simulación y observar los efectos propios del muestreo, como el
+    aliasing y la deformación de frecuencias de la transformación bilineal.
+\end{itemize}
+
+\subsection{Descripción del trabajo práctico}
+
+El trabajo práctico se divide en dos ejercicios. En el primero (sección~\ref{sec:ej1}) se trabaja con una placa Blue
+Pill~\cite{ds} que muestrea a $f_s = \SI{1}{\kilo\hertz}$ la señal aplicada en PA0, la procesa con un filtro IIR ya
+grabado y envía a la PC bloques de 2048 muestras de la entrada y de la salida. Ese filtro debería reemplazar a la
+etapa~2 (Sallen-Key) del módulo de $\SI{4}{\milli\ampere}$ a $\SI{20}{\milli\ampere}$ del TP2~\cite{tp2}, cuya
+corriente se representa con su equivalente a la entrada del ADC: $\SI{0,6}{\volt}$ para $\SI{4}{\milli\ampere}$ y
+$\SI{3,0}{\volt}$ para $\SI{20}{\milli\ampere}$ ($\SI{0,15}{\volt\per\milli\ampere}$). En el segundo
+(sección~\ref{sec:ej2}) se diseña por simulación el filtro digital equivalente al pasa banda del TP2, que no se
+implementó físicamente.
